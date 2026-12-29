@@ -1,0 +1,582 @@
+
+/* ==========================
+   1. LIGHT THEME
+========================== */
+
+:root {
+    color-scheme: light;
+
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --surface-hover: #f8fafc;
+
+    --text: #172033;
+    --text-secondary: #64748b;
+
+    --border: #e2e8f0;
+
+    --blue: #3b82f6;
+    --orange: #f59e0b;
+    --cyan: #06b6d4;
+    --green: #16a34a;
+    --red: #dc2626;
+
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+
+/* ==========================
+   2. DARK THEME
+========================== */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #101827;
+    --surface: #1e293b;
+    --surface-hover: #273449;
+
+    --text: #f1f5f9;
+    --text-secondary: #94a3b8;
+
+    --border: #334155;
+
+    --blue: #60a5fa;
+    --orange: #fbbf24;
+    --cyan: #22d3ee;
+    --green: #4ade80;
+    --red: #f87171;
+
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================
+   3. GENERAL
+========================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+
+    min-height: 100vh;
+
+    transition:
+        background 0.25s,
+        color 0.25s;
+}
+
+.container {
+    max-width: 1200px;
+    width: 92%;
+    margin: 0 auto;
+}
+
+
+/* ==========================
+   4. HEADER
+========================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+
+    margin-bottom: 38px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px;
+
+    background: var(--surface);
+    color: var(--orange);
+
+    font-size: 30px;
+    box-shadow: var(--shadow);
+}
+
+.brand h1 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.brand p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.status-dot.online {
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+}
+
+.status-dot.offline {
+    background: var(--red);
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    font-size: 19px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.theme-toggle:hover {
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================
+   5. SECTIONS
+========================== */
+
+.section {
+    margin-bottom: 42px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* ==========================
+   6. SENSOR CARDS
+========================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+    padding: 25px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        background 0.25s,
+        transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-label {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.card-top h3 {
+    font-size: 18px;
+    margin-top: 7px;
+}
+
+.card-icon {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 14px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 24px;
+}
+
+.boiler-icon {
+    background: rgba(245, 158, 11, 0.13);
+    color: var(--orange);
+}
+
+.temperature-icon {
+    background: rgba(59, 130, 246, 0.13);
+}
+
+.humidity-icon {
+    background: rgba(6, 182, 212, 0.13);
+}
+
+.value {
+    margin: 28px 0;
+
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.value > span:first-child {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.unit {
+    color: var(--text-secondary);
+    font-size: 19px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.sensor-label {
+    font-size: 11px;
+}
+
+
+/* HUMIDITY BAR */
+
+.humidity-bar {
+    width: 100%;
+    height: 7px;
+
+    background: var(--border);
+    border-radius: 10px;
+
+    overflow: hidden;
+    margin-top: -12px;
+    margin-bottom: 20px;
+}
+
+#humidity-progress {
+    width: 0%;
+    height: 100%;
+
+    background: var(--cyan);
+    border-radius: 10px;
+
+    transition: width 0.4s;
+}
+
+
+/* ==========================
+   7. CHARTS
+========================== */
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+    padding: 22px;
+
+    box-shadow: var(--shadow);
+
+    min-width: 0;
+}
+
+.chart-card:last-child {
+    grid-column: span 2;
+}
+
+.chart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+.chart-heading h3 {
+    font-size: 15px;
+}
+
+.chart-heading p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.chart-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.boiler-dot {
+    background: var(--orange);
+}
+
+.temperature-dot {
+    background: var(--blue);
+}
+
+.humidity-dot {
+    background: var(--cyan);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 180px;
+}
+
+
+/* ==========================
+   8. SYSTEM STATUS
+========================== */
+
+.status-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+    padding: 8px 22px;
+
+    box-shadow: var(--shadow);
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 17px 0;
+    font-size: 14px;
+}
+
+.status-divider {
+    height: 1px;
+    background: var(--border);
+}
+
+.sensor-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sensor-status.ok {
+    background: rgba(22, 163, 74, 0.12);
+    color: var(--green);
+}
+
+.sensor-status.error {
+    background: rgba(220, 38, 38, 0.12);
+    color: var(--red);
+}
+
+
+/* ==========================
+   9. FOOTER
+========================== */
+
+footer {
+    border-top: 1px solid var(--border);
+
+    padding: 22px 0 30px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* ==========================
+   10. RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 850px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .humidity-card {
+        grid-column: span 2;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .header {
+        padding: 20px 0;
+        margin-bottom: 28px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .brand p {
+        font-size: 11px;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .connection {
+        font-size: 11px;
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .humidity-card {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 21px;
+    }
+
+    .value > span:first-child {
+        font-size: 38px;
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .chart-card:last-child {
+        grid-column: auto;
+    }
+
+    .chart-card {
+        padding: 17px;
+    }
+
+    .section {
+        margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .connection {
+        display: none;
+    }
+
+}

@@ -5,23 +5,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Boiler Monitor</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <h1>Monitor Boiler</h1>
+    <div class="container">
 
-    <h2>Boiler</h2>
-    <p>Temperatura: <span id="boiler_temp">--</span> °C</p>
-    <p>Eroare: <span id="eroare_boiler">--</span></p>
+        <!-- HEADER -->
+        <header class="header">
 
-    <h2>Camera</h2>
-    <p>Temperatura: <span id="camera_temp">--</span> °C</p>
-    <p>Umiditate: <span id="camera_umiditate">--</span> %</p>
-    <p>Eroare: <span id="eroare_camera">--</span></p>
+            <div class="brand">
+                <div class="brand-icon">♨</div>
 
-    <script src="script.js"></script>
+                <div>
+                    <h1>Boiler Monitor</h1>
+                    <p>Smart Home Dashboard</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+
+                <div class="connection">
+                    <span id="status-dot" class="status-dot offline"></span>
+                    <span id="connection-status">Conectare...</span>
+                </div>
+
+                <button id="theme-toggle" class="theme-toggle"
+                        aria-label="Schimbă tema">
+                    ☀️
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <main>
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Monitorizare</h2>
+                    <p>Valorile actuale ale senzorilor</p>
+                </div>
+
+
+                <div class="cards">
+
+                    <!-- BOILER -->
+                    <article class="card boiler-card">
+
+                        <div class="card-top">
+                            <div>
+                                <span class="card-label">TEMPERATURĂ</span>
+                                <h3>Boiler</h3>
+                            </div>
+
+                            <div class="card-icon boiler-icon">♨</div>
+                        </div>
+
+                        <div class="value">
+                            <span id="boiler_temp">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+
+                        <div class="card-footer">
+                            <span>Temperatura apei</span>
+                            <span id="eroare_boiler" class="sensor-status">
+                                --
+                            </span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- CAMERA TEMPERATURE -->
+                    <article class="card temperature-card">
+
+                        <div class="card-top">
+                            <div>
+                                <span class="card-label">TEMPERATURĂ</span>
+                                <h3>Camera</h3>
+                            </div>
+
+                            <div class="card-icon temperature-icon">🌡</div>
+                        </div>
+
+                        <div class="value">
+                            <span id="camera_temp">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+
+                        <div class="card-footer">
+                            <span>Temperatura ambientală</span>
+                            <span class="sensor-label">Senzor cameră</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- HUMIDITY -->
+                    <article class="card humidity-card">
+
+                        <div class="card-top">
+                            <div>
+                                <span class="card-label">UMIDITATE</span>
+                                <h3>Camera</h3>
+                            </div>
+
+                            <div class="card-icon humidity-icon">💧</div>
+                        </div>
+
+                        <div class="value">
+                            <span id="camera_umiditate">--</span>
+                            <span class="unit">%</span>
+                        </div>
+
+                        <div class="humidity-bar">
+                            <div id="humidity-progress"></div>
+                        </div>
+
+                        <div class="card-footer">
+                            <span>Umiditate ambientală</span>
+                            <span class="sensor-label">Senzor cameră</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHARTS -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Evoluția valorilor</h2>
+                    <p>Ultimele 60 de măsurători din această sesiune</p>
+                </div>
+
+
+                <div class="charts">
+
+                    <article class="chart-card">
+
+                        <div class="chart-heading">
+                            <div>
+                                <h3>Temperatura boilerului</h3>
+                                <p>°C</p>
+                            </div>
+
+                            <span class="chart-dot boiler-dot"></span>
+                        </div>
+
+                        <canvas id="boiler-chart"></canvas>
+
+                    </article>
+
+
+                    <article class="chart-card">
+
+                        <div class="chart-heading">
+                            <div>
+                                <h3>Temperatura camerei</h3>
+                                <p>°C</p>
+                            </div>
+
+                            <span class="chart-dot temperature-dot"></span>
+                        </div>
+
+                        <canvas id="temperature-chart"></canvas>
+
+                    </article>
+
+
+                    <article class="chart-card">
+
+                        <div class="chart-heading">
+                            <div>
+                                <h3>Umiditatea camerei</h3>
+                                <p>%</p>
+                            </div>
+
+                            <span class="chart-dot humidity-dot"></span>
+                        </div>
+
+                        <canvas id="humidity-chart"></canvas>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- SYSTEM STATUS -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Starea sistemului</h2>
+                    <p>Verificarea senzorilor</p>
+                </div>
+
+                <div class="status-card">
+
+                    <div class="status-row">
+                        <span>Sensor boiler</span>
+                        <span id="boiler-error" class="sensor-status">
+                            --
+                        </span>
+                    </div>
+
+                    <div class="status-divider"></div>
+
+                    <div class="status-row">
+                        <span>Senzor cameră</span>
+                        <span id="camera-error" class="sensor-status">
+                            --
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>
+                Ultima actualizare:
+                <span id="last-update">--</span>
+            </p>
+
+            <p>Boiler Monitor © 2026</p>
+        </footer>
+
+    </div>
 
 </body>
 </html>
