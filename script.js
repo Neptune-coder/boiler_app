@@ -1,5 +1,5 @@
 
-const url = "http://192.168.1.130/date.json";
+const url = "https://boiler-59266-default-rtdb.europe-west1.firebasedatabase.app/boiler.json";
 
 async function getData() {
 
